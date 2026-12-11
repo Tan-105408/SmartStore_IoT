@@ -1,0 +1,7 @@
+DHT sensor library
+PubSubClient
+ArduinoJson@6.21.5
+ESP32Servo
+LiquidCrystal I2C
+HX711 Arduino Library
+RTClib
