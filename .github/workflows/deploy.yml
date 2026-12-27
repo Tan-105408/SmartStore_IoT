@@ -58,5 +58,5 @@ jobs:
             echo "RENDER_DEPLOY_HOOK_URL secret is not set yet. Skipping Render deploy."
             exit 0
           fi
-          ENCODED_IMAGE_URL=$(echo -n "$IMAGE_URL" | jq -s -r @uri)
+          ENCODED_IMAGE_URL=$(printf '%s' "$IMAGE_URL" | jq -sRr @uri)
           curl -fsSL -X POST "${RENDER_DEPLOY_HOOK_URL}&imgURL=${ENCODED_IMAGE_URL}"
