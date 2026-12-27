@@ -74,7 +74,7 @@ app.get('/', (req, res) => {
       <a class="btn ${webUrl ? 'btn-web' : 'btn-disabled'}" href="${webUrl || '#'}">
         ${webUrl ? '🌐 Mở Web App' : '🌐 Web App (chưa cấu hình FRONTEND_URL)'}
       </a>
-      <a class="btn ${apkUrl ? 'btn-apk' : 'btn-disabled'}" href="${apkUrl || '#'}">
+      <a class="btn ${apkUrl ? 'btn-apk' : 'btn-disabled'}" href="${apkUrl || '#'}" ${apkUrl ? 'download="SmartStore-IoT.apk"' : ''}>
         ${apkUrl ? '📱 Tải Android APK' : '📱 Android APK (chưa cấu hình APK_DOWNLOAD_URL)'}
       </a>
     </div>

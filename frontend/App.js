@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
-import { createSocket, storeApi } from './src/services/api';
+import { API_URL, createSocket, storeApi } from './src/services/api';
 import KpiCard from './src/components/KpiCard';
 import TrendChart from './src/components/TrendChart';
 import SensorCard from './src/components/SensorCard';
@@ -113,7 +113,7 @@ export default function App() {
       if (dash.commandLogs) setCommandLogs(dash.commandLogs);
       if (sLogs.data) setSensorLogs(sLogs.data);
     } catch {
-      showToast('Không kết nối được Backend Node.js (http://localhost:5000)', false);
+      showToast(`Không kết nối được Backend Node.js (${API_URL})`, false);
     }
   };
 
