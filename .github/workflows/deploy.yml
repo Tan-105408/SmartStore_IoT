@@ -48,10 +48,15 @@ jobs:
   deploy:
     needs: build-and-push
     runs-on: ubuntu-latest
-    if: ${{ secrets.RENDER_DEPLOY_HOOK_URL != '' }}
     steps:
       - name: Trigger Render Deploy Hook
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          IMAGE_URL: ${{ needs.build-and-push.outputs.image_url }}
         run: |
-          IMAGE_URL="${{ needs.build-and-push.outputs.image_url }}"
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "RENDER_DEPLOY_HOOK_URL secret is not set yet. Skipping Render deploy."
+            exit 0
+          fi
           ENCODED_IMAGE_URL=$(echo -n "$IMAGE_URL" | jq -s -r @uri)
-          curl -fsSL -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}&imgURL=${ENCODED_IMAGE_URL}"
+          curl -fsSL -X POST "${RENDER_DEPLOY_HOOK_URL}&imgURL=${ENCODED_IMAGE_URL}"
