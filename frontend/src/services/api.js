@@ -1,6 +1,6 @@
 import { io } from 'socket.io-client';
 
-export const API_URL = 'http://100.114.229.39:5000';
+export const API_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:5000';
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_URL}${path}`, {
